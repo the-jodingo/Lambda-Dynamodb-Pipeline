@@ -73,7 +73,7 @@ terraform init
 terraform apply
 ```
 
-Read the plan (11 resources to add), then type `yes`. It uses `us-east-1`; for another region, add `-var region=eu-west-1` here and in step 7, and add `--region eu-west-1` to the `aws` commands below.
+Read the plan (12 resources to add), then type `yes`. It uses `us-east-1`; for another region, add `-var region=eu-west-1` here and in step 7, and add `--region eu-west-1` to the `aws` commands below.
 
 ### 5. Send a file through
 

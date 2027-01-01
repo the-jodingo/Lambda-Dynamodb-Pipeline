@@ -29,6 +29,11 @@ run "pipeline_is_wired_safely" {
   }
 
   assert {
+    condition     = jsondecode(aws_s3_bucket_policy.files.policy).Statement[0].Condition.Bool["aws:SecureTransport"] == "false"
+    error_message = "The bucket must refuse plain HTTP."
+  }
+
+  assert {
     condition     = !strcontains(aws_iam_role_policy.processor.policy, "\"Resource\":\"*\"")
     error_message = "The Lambda role must not have access to every resource."
   }
